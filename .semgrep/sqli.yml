@@ -1,0 +1,9 @@
+rules:
+  - id: sqli-concatenacion-entrada-usuario
+    languages: [php]
+    severity: ERROR
+    message: "SQL Injection: entrada del usuario concatenada en una consulta (REQ-SEC-01). Usar consultas preparadas PDO."
+    pattern-either:
+      - pattern: $SQL = "..." . $_GET[...];
+      - pattern: $SQL = "..." . $_POST[...];
+      - pattern: $SQL = "..." . $_REQUEST[...];
